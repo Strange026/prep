@@ -1,0 +1,22 @@
+{
+  "detection": {
+    "images": {
+      "total": 147,
+      "real": 73,
+      "fake": 74
+    },
+    "videos": {
+      "total": 7,
+      "real": 6,
+      "fake": 1
+    }
+  },
+  "generation": {
+    "images": {
+      "total": 110
+    },
+    "videos": {
+      "total": 2
+    }
+  }
+}

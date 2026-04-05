@@ -1,0 +1,708 @@
+/* Chapter 2 (Generation) — White Neumorphic Scrollytelling
+   Scoped to .generation-neumo-scrolly so it can coexist with the landing's dark theme. */
+
+   #generation {
+    position: relative;
+    z-index: 10;
+    background: #fff; /* Or your main theme color to mask the grid below */
+}
+
+.generation-neumo-scrolly {
+  /* Light / white neumorphic palette (restored) */
+  --gen-bg: #ffffff;
+  --gen-text: #111827;
+  --gen-text-dim: #6b7280;
+  --gen-accent: #6366f1;
+  --gen-accent-2: #00f2ff;
+  --gen-grid-step: 15px;
+
+  --gen-shadow-light: #ffffff;
+  --gen-shadow-dark: #d1d9e6;
+  --gen-shadow-dark-2: #b8c9d9;
+
+  background: var(--gen-bg);
+  color: var(--gen-text);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Layered animated background similar to Chapter 1 */
+.generation-neumo-scrolly .gen-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 242, 255, 0.06) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(0, 242, 255, 0.06) 1.5px, transparent 1.5px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: -3;
+}
+
+.generation-neumo-scrolly .gen-parallax-grid {
+  position: absolute;
+  inset: -10% -10%;
+  width: 120%;
+  height: 120%;
+  background-image:
+    linear-gradient(rgba(200, 210, 220, 0.4) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(200, 210, 220, 0.4) 2px, transparent 2px);
+  background-size: 100px 100px;
+  pointer-events: none;
+  z-index: -4;
+  opacity: 0.9;
+  will-change: transform, background-position;
+}
+
+.generation-neumo-scrolly .gen-bg {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56, 191, 248, 0), transparent 85%),
+    radial-gradient(circle at 80% 70%, rgba(129, 141, 248, 0), transparent 80%),
+    #ffffff;
+  transform: translateZ(0);
+  pointer-events: none;
+  z-index: -5;
+}
+
+@keyframes gen-grid-drift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 calc(var(--gen-grid-step) * 10), calc(var(--gen-grid-step) * 10) 0;
+  }
+}
+
+/* Reveal canvas disabled for performance; kept invisible */
+.generation-neumo-scrolly .gen-reveal-canvas {
+  display: none !important;
+}
+
+.generation-neumo-scrolly .gen-obsidian-reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.generation-neumo-scrolly .gen-pin-wrapper {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5%;
+  z-index: 1;
+}
+
+.generation-neumo-scrolly .gen-layout {
+  width: 100%;
+  max-width: 1700px;
+  display: grid;
+  grid-template-columns: 380px 1fr 380px;
+  gap: 3.5rem;
+  align-items: center;
+  position: relative;
+}
+
+/* Left copy block */
+.generation-neumo-scrolly .gen-copy {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 30px;
+  padding: 2.5rem 2.5rem;
+  box-shadow: 14px 14px 28px var(--gen-shadow-dark),
+    -14px -14px 28px var(--gen-shadow-dark);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateX(-40px);
+  will-change: transform, opacity;
+}
+
+.generation-neumo-scrolly .gen-copy h2 {
+  font-size: 3.1rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: var(--gen-text);
+}
+
+.generation-neumo-scrolly .gen-copy p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--gen-text-dim);
+  max-width: 34ch;
+}
+
+/* Page-turn "book" panel (Phase 1) */
+.generation-neumo-scrolly .gen-book {
+  position: relative;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  min-height: 340px;
+}
+
+.generation-neumo-scrolly .gen-page {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.generation-neumo-scrolly .gen-page-front {
+  transform-origin: 0% 50%;
+  transform: rotateY(0deg);
+  will-change: transform;
+}
+
+.generation-neumo-scrolly .gen-page-back {
+  transform-origin: 0% 50%;
+  transform: rotateY(180deg);
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  padding-top: 0.4rem;
+}
+
+
+.generation-neumo-scrolly .gen-models-title {
+  font-family: 'Audiowide', cursive;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--gen-text-dim);
+  opacity: 0.95;
+}
+
+.generation-neumo-scrolly .gen-models {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.generation-neumo-scrolly .gen-model {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  padding: 0.95rem 1.05rem;
+  box-shadow: 10px 10px 20px var(--gen-shadow-dark),
+    -10px -10px 20px var(--gen-shadow-dark);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+}
+
+.generation-neumo-scrolly .gen-model .name {
+  font-family: 'Audiowide', cursive;
+  letter-spacing: 0.08em;
+  font-size: 1.0rem;
+  color: #111827;
+}
+
+.generation-neumo-scrolly .gen-model .desc {
+  margin-top: 0.35rem;
+  color: var(--gen-text-dim);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Center render frame */
+.generation-neumo-scrolly .gen-frame {
+  position: relative;
+  width: min(720px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 36px;
+  background: var(--gen-bg);
+  padding: 20px;
+  box-shadow: 12px 12px 24px var(--gen-shadow-dark),
+    -12px -12px 24px var(--gen-shadow-dark);
+  overflow: hidden;
+  transform: translateZ(0);
+  opacity: 0;
+  transform: scale(0.965);
+  will-change: transform, opacity, box-shadow;
+}
+
+.generation-neumo-scrolly .gen-frame.is-upscaled {
+  box-shadow: inset 1px 1px 24px var(--gen-shadow-dark-2),
+    inset -1px -1px 24px var(--gen-shadow-dark-2);
+}
+
+.generation-neumo-scrolly .gen-frame-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.22), transparent 98%),
+    radial-gradient(circle at 70% 60%, rgba(0, 242, 255, 0.18), transparent 98%),
+    radial-gradient(circle at 50% 50%, rgba(17, 24, 39, 0.04), transparent 98%);
+  box-shadow: 1px 1px 24px var(--gen-shadow-dark),
+    -1px -1px 24px var(--gen-shadow-dark);
+  overflow: hidden;
+}
+
+/* Chapter 2 parallax tilt target (inner only to avoid GSAP transform conflicts) */
+.generation-neumo-scrolly .gen-frame-inner {
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+
+.generation-neumo-scrolly .gen-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  filter: grayscale(0.8) blur(18px) contrast(1.05);
+  transform: scale(1.06);
+  will-change: filter, opacity, transform;
+}
+
+.generation-neumo-scrolly .gen-preview.active {
+  opacity: 0.92;
+}
+
+.generation-neumo-scrolly .latent-soup {
+  position: absolute;
+  inset: -20%;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.22), transparent 55%),
+    radial-gradient(circle at 70% 60%, rgba(0, 242, 255, 0.18), transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(17, 24, 39, 0.04), transparent 65%);
+  filter: blur(24px);
+  transform: rotate(12deg);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.generation-neumo-scrolly .latent-soup.active {
+  opacity: 1;
+  animation: latent-swirl 6s ease-in-out infinite alternate;
+}
+
+@keyframes latent-swirl {
+  0% {
+    transform: rotate(10deg) translate3d(-2%, -2%, 0) scale(1.02);
+  }
+
+  100% {
+    transform: rotate(-14deg) translate3d(2%, 2%, 0) scale(1.06);
+  }
+}
+
+/* Right token tray */
+.generation-neumo-scrolly .token-tray {
+  position: relative;
+  border-radius: 32px;
+  padding: 2.2rem;
+  background: var(--gen-bg);
+  box-shadow: 14px 14px 28px var(--gen-shadow-dark),
+    -14px -14px 28px var(--gen-shadow-dark);
+  min-height: 420px;
+  opacity: 0;
+  transform: translateX(40px);
+  will-change: transform, opacity;
+  overflow: hidden;
+}
+
+.generation-neumo-scrolly .tray-title {
+  font-family: 'Audiowide', cursive;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: var(--gen-text);
+  opacity: 0.85;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+}
+
+.generation-neumo-scrolly .token-field {
+  position: relative;
+  height: 320px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #ffffff, #f1f5fb);
+  box-shadow: inset 10px 10px 20px var(--gen-shadow-dark),
+    inset -10px -10px 20px var(--gen-shadow-dark);
+  overflow: hidden;
+}
+
+/* Typed prompt overlay (Phase 0) */
+.generation-neumo-scrolly .typed-prompt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.65rem;
+  padding: 2rem;
+  z-index: 40;
+  opacity: 1;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.generation-neumo-scrolly .typed-label {
+  font-family: 'Audiowide', cursive;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gen-text-dim);
+  text-align: center;
+  opacity: 0.9;
+}
+
+.generation-neumo-scrolly .typed-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.95rem 1.1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 10px 10px 20px var(--gen-shadow-dark),
+    -10px -10px 20px var(--gen-shadow-light);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  color: #111827;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  max-width: 28ch;
+  line-height: 1.35;
+}
+
+.generation-neumo-scrolly .typed-content {
+  display: inline;
+  white-space: normal;
+}
+
+.generation-neumo-scrolly .typed-caret {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  margin-left: 6px;
+  border-radius: 3px;
+  background: rgba(17, 24, 39, 0.75);
+  box-shadow: 0 0 12px rgba(17, 24, 39, 0.12);
+  animation: caret-blink 0.9s steps(2, end) infinite;
+}
+
+@keyframes caret-blink {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.generation-neumo-scrolly .token-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 8px 8px 16px var(--gen-shadow-dark),
+    -8px -8px 16px var(--gen-shadow-light);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  font-weight: 650;
+  color: #111827;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  user-select: none;
+  will-change: transform, opacity, filter;
+}
+
+.generation-neumo-scrolly .token-pill .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gen-accent);
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.35);
+}
+
+.generation-neumo-scrolly .synth-pill .dots {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gen-accent);
+  justify-content: center;
+  margin-right: 10px;
+  align-items: center;
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.35);
+}
+
+.generation-neumo-scrolly .token-pill.variant-cyan .dot {
+  background: var(--gen-accent-2);
+  box-shadow: 0 0 16px rgba(0, 242, 255, 0.35);
+}
+
+.generation-neumo-scrolly .token-pill.variant-dark .dot {
+  background: #111827;
+  box-shadow: 0 0 14px rgba(17, 24, 39, 0.20);
+}
+
+.generation-neumo-scrolly .token-pill.variant-warm .dot {
+  background: #f59e0b;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+}
+
+.generation-neumo-scrolly .mix-indicator {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  opacity: 0;
+  transform: translateY(8px);
+  will-change: transform, opacity;
+}
+
+.generation-neumo-scrolly .mix-indicator .ring {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: inset 6px 6px 12px var(--gen-shadow-dark),
+    inset -6px -6px 12px var(--gen-shadow-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.generation-neumo-scrolly .mix-indicator .ring::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(0, 242, 255, 0.22));
+  filter: blur(1px);
+}
+
+.generation-neumo-scrolly .mix-indicator .ring.is-green::after {
+  background: radial-gradient(circle at 35% 35%, rgba(34, 197, 94, 0.55), rgba(34, 197, 94, 0.18));
+}
+
+.generation-neumo-scrolly .mix-indicator .ring.is-green {
+  animation: ring-green-blink 0.9s ease-in-out infinite;
+}
+
+@keyframes ring-green-blink {
+
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: brightness(1.25);
+    transform: scale(1.06);
+  }
+}
+
+.generation-neumo-scrolly .mix-indicator .label {
+  font-family: 'Audiowide', cursive;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gen-text-dim);
+}
+
+/* Synthesized panel (Phase 2+) */
+.generation-neumo-scrolly .synth-panel {
+  position: absolute;
+  inset: 0;
+  padding: 1.4rem;
+  z-index: 35;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.generation-neumo-scrolly .synth-meta {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.generation-neumo-scrolly .synth-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 16px;
+  padding: 0.75rem 0.9rem;
+  box-shadow: 10px 10px 18px var(--gen-shadow-dark),
+    -10px -10px 18px var(--gen-shadow-light);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+}
+
+.generation-neumo-scrolly .synth-line .k {
+  font-family: 'Audiowide', cursive;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gen-text-dim);
+}
+
+.generation-neumo-scrolly .synth-line .v {
+  font-weight: 750;
+  color: #111827;
+  text-align: right;
+  max-width: 24ch;
+}
+
+.generation-neumo-scrolly .synth-marquee {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  transform: translate(-50%, -50%);
+  width: min(320px, 92%);
+  height: 155px;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.generation-neumo-scrolly .synth-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  padding: 6px 0;
+}
+
+.generation-neumo-scrolly .synth-row+.synth-row {
+  margin-top: 16px;
+}
+
+.generation-neumo-scrolly .synth-pill {
+  position: relative;
+  padding: 0.72rem 1.1rem;
+  width: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 10px 10px 18px var(--gen-shadow-dark),
+    -10px -10px 18px var(--gen-shadow-light);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #111827;
+  white-space: nowrap;
+}
+
+/* Footer CTA (revealed in final phase) */
+.generation-neumo-scrolly .gen-footer-cta {
+  position: absolute;
+  left: 50%;
+  bottom: 54px;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform, opacity;
+}
+
+.generation-neumo-scrolly .gen-footer-cta a {
+  pointer-events: auto;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+  color: #111827;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 10px 10px 20px var(--gen-shadow-dark),
+    -10px -10px 20px var(--gen-shadow-dark);
+}
+
+.generation-neumo-scrolly .gen-footer-cta a span {
+  background: linear-gradient(60deg, #00f2ff, #7000ff, #f59e0b, #00f2ff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: liquid-flow 8s linear infinite;
+  transition: color 0.3s ease;
+  display: inline-block;
+}
+
+.generation-neumo-scrolly .gen-footer-cta a:hover {
+  transform: translateY(1px) scale(0.99);
+  background: linear-gradient(60deg, #00f2ffb6, #6f00ffb4, #f59f0bb6, #00f2ffb6);
+  background-size: 200% auto;
+  animation: liquid-flow 12s linear infinite;
+  box-shadow: 0 0 25px rgba(0, 242, 255, 0.4);
+}
+
+.generation-neumo-scrolly .gen-footer-cta a:hover span {
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  background: none;
+  color: #ffffff; 
+  font-weight: 800;
+}
+
+@keyframes liquid-flow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.generation-neumo-scrolly .gen-footer-cta .spark {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gen-accent), var(--gen-accent-2));
+  box-shadow: 0 0 18px rgba(99, 102, 241, 0.35);
+}
+
+/* Responsive fallback: disable pin-style layout */
+@media (max-width: 980px) {
+  .generation-neumo-scrolly .gen-pin-wrapper {
+    height: auto;
+    padding: 4rem 5%;
+  }
+
+  .generation-neumo-scrolly .gen-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .generation-neumo-scrolly .gen-copy,
+  .generation-neumo-scrolly .token-tray,
+  .generation-neumo-scrolly .gen-frame {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .generation-neumo-scrolly .gen-footer-cta {
+    position: static;
+    transform: none;
+    opacity: 1 !important;
+    pointer-events: auto;
+    margin-top: 1.8rem;
+    text-align: center;
+  }
+}

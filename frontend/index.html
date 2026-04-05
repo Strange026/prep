@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygen</title>
+
+    <link rel="icon" href="assets/gemini1.png">
+
+    <!-- Meta Tags for SEO -->
+    <meta name="description"
+        content="POLYGEN - Advanced ecosystem for high-fidelity media synthesis and microscopic integrity detection. Leverage cutting-edge AI for creative generation and deepfake verification.">
+
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css"> <!-- Base styles -->
+    <link rel="stylesheet" href="css/neumorphism.css"> <!-- Restoring old nav styles -->
+    <link rel="stylesheet" href="css/index.css"> <!-- Landing specific styles -->
+    <link rel="stylesheet" href="css/detection_scrolly.css"> <!-- New Detection Scrolly -->
+    <link rel="stylesheet" href="css/generation_scrolly.css"> <!-- New Generation Scrolly -->
+    <link rel="stylesheet" href="css/synthesis_scrolly.css"> <!-- New Synthesis Scrolly -->
+    <link rel="icon" href="assets/gemini1.png" type="image/x-icon">
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+</head>
+
+<body class="landing-page dark-theme">
+
+    <!-- Antigravity Background (Scoped to Hero) -->
+    <!-- Navigation stays global -->
+
+    <!-- Restored Navigation Bar -->
+    <div class="nav-wrapper">
+        <nav class="neu-nav animate-in">
+            <div class="neu-nav-links">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+            </div>
+            <div class="neu-nav-links">
+                <a href="detection.html" class="nav-item">Detection</a>
+                <a href="index.html" class="nav-item home-btn active flip-container">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                        </div>
+                        <div class="flip-back">
+                        </div>
+                    </div>
+                </a>
+                <a href="generation.html" class="nav-item">Generation</a>
+            </div>
+            <div class="neu-nav-links">
+                <a href="database.html" class="nav-item">Database</a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="viewport-container" style="margin-top: -4em;">
+
+        <!-- Hero Section -->
+        <section id="hero">
+            <div id="particles-js"></div>
+            <div class="hero-visuals">
+                <div class="hero-visuals-inner">
+                    <div class="hero-blob blob-1"></div>
+                    <div class="hero-blob blob-2"></div>
+                </div>
+            </div>
+            <div class="hero-content">
+                <h1 id="polygen-logo" class="polygen-logo">
+                    <span>P</span><span>O</span><span>L</span><span>Y</span><span>G</span><span>E</span><span>N</span>
+                </h1>
+                <p class="hero-subtitle"
+                    style="font-weight: 600; letter-spacing: 0.4rem; margin-top: 2rem; opacity: 0.6; text-transform: uppercase; font-size: 0.9rem;">
+                    SEE BEYOND THE PIXELS <br> CREATE BEYOND THE LIMITS
+                </p>
+            </div>
+        </section>
+
+        <!-- Chapter 1: Detection (Blueprint Architecture) -->
+        <section id="detection" class="detection-blueprint-container">
+            <div id="detection-pin-wrapper">
+
+                <!-- Background Grid Pattern -->
+                <div class="blueprint-grid-bg" style="z-index: 10;"></div>
+
+                <!-- Layer 3: Parallax Grid Background -->
+                <div class="blueprint-parallax-grid"></div>
+
+                <div class="blueprint-layout-grid">
+
+                    <!-- Left Flank: Timeline & System Cards -->
+                    <div class="left-flank">
+                        <div class="timeline-container">
+                            <div class="timeline-line">
+                                <div class="liquid-fill"></div>
+                            </div>
+                            <div class="node node-top"></div>
+                            <div class="node node-bottom"></div>
+                        </div>
+
+                        <div class="flank-cards-stack">
+                            <div class="flank-card neumo-card">
+                                <h5 style="color: rgb(0, 0, 0);">DETECTION CORE</h5>
+                                <p>By ensembling multiple neural backbones, we cross-verify pixel-level anomalies to
+                                    ensure a definitive result.</p>
+                            </div>
+                            <div class="flank-card neumo-card">
+                                <h5 style="color: rgb(0, 0, 0);">NEURAL BACKBONE</h5>
+                                <p>With diverse datasets, model can distinguish between natural organic sensors and
+                                    synthetic generative noise.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Centerpiece: Horizontal Image Frame -->
+                    <div class="centerpiece-area">
+                        <div class="neumorphic-recess-frame">
+                            <img id="blueprint-hero-image" src="assets/Gemini_Generated_Image_fzcw92fzcw92fzcw.png"
+                                alt="Forensic Analysis Workbench">
+
+
+
+                            <!-- Try Detection Button -->
+
+
+                            <!-- Instant Laser Element -->
+                            <div class="instant-laser"></div>
+                        </div>
+                        <div class="frame-action-overlay">
+                            <button class="try-detection-btn neumo-btn">Try Detection</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Flank: Neural Labels -->
+                    <div class="right-flank">
+                    </div>
+                </div>
+
+                <!-- Absolute Positioned Labels (Aligned to SVG Y-Coordinates) -->
+                <div class="label-with-terminal right-side" id="wrapper-strand-1"
+                    style="top: 16.7%; right: 9.3%; display: flex; flex-direction: column;">
+                    <div style="color: black; font-style: italic; margin-top: -41px;">Accuracy: <span
+                            class="accuracy-value" data-target="94.7">00.00</span>%</div>
+                    <div style="display: flex; flex-direction: row;">
+                        <div class="strand-terminal" id="terminal-1"
+                            style="width: 5%; background-color: #50bbc3; margin-left: 5px;"></div>
+                        <div class="strand-terminal" id="terminal-1"
+                            style="width: 5%; background-color: #50bbc3; margin-left: 5px;"></div>
+                        <div class="strand-terminal" id="terminal-1" style="margin-left: 5px;"></div>
+                    </div>
+                    <div class="model-label" id="label-xception"
+                        style="margin-top: 0px; font-size:x-large; color: black;">
+                        [ENSEMBLE]
+                    </div>
+
+                </div>
+                <div class="label-with-terminal right-side" id="wrapper-strand-2"
+                    style="top: 56.7%; right: 4.4%; display: flex; flex-direction: column;">
+                    <div class="model-label" id="label-ensemble"
+                        style="margin-top: -10px; font-size:x-large; color: black;">[XCEPTION]</div>
+                    <div style="display: flex; flex-direction: row;">
+                        <div class="strand-terminal" id="terminal-1"
+                            style="width: 5%; background-color: #50bbc3; margin-left: 5px;"></div>
+                        <div class="strand-terminal" id="terminal-1"
+                            style="width: 5%; background-color: #50bbc3; margin-left: 5px;"></div>
+                        <div class="strand-terminal" id="terminal-2" style="margin-left: 5px;"></div>
+                    </div>
+                    <div style="color: black; font-style: italic;">Accuracy : <span class="accuracy-value"
+                            data-target="93.45">00.00</span>%</div>
+
+                </div>
+                <div class="label-with-terminal left-side" id="wrapper-strand-3"
+                    style="top: 81.7%; left: 26.5%; display: flex; flex-direction: column;">
+                    <div class="model-label left-label" id="label-exception"
+                        style="margin-top: -10px; font-size:x-large; color: black;">[EFFICIENTNET]
+                    </div>
+                    <div style="display: flex; flex-direction: row;">
+                        <div class="strand-terminal" id="terminal-3" style="margin-left: 5px;"></div>
+                        <div class="strand-terminal" id="terminal-1"
+                            style="width: 5%; background-color: #50bbc3; margin-left: 5px;"></div>
+                        <div class="strand-terminal" id="terminal-1"
+                            style="width: 5%; background-color: #50bbc3; margin-left: 5px;"></div>
+                    </div>
+                    <div style="color: black; font-style: italic;">Accuracy: <span class="accuracy-value"
+                            data-target="93.57">00.00</span>%</div>
+
+                </div>
+
+                <!-- Global Overlay SVG for Neural Strands -->
+                <svg class="neural-strands-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                    <defs>
+                        <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="blur" />
+                            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
+                                result="glow" />
+                            <feMerge>
+                                <feMergeNode in="glow" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <path class="circuit-trace" id="strand-1" d="M 600,230 L 650,165 L 900,165"
+                        filter="url(#soft-glow)" />
+                    <path class="circuit-trace" id="strand-2" d="M 734,550 L 770,650 L 950,650"
+                        filter="url(#soft-glow)" />
+                    <path class="circuit-trace" id="strand-3" d="M 620,770 L 580,900 L 300,900"
+                        filter="url(#soft-glow)" />
+
+                    <!-- Layer 1: Scanner Ghost Pulses -->
+                    <path class="pulse-path" id="pulse-1" d="M 600,230 L 650,165 L 900,165" />
+                    <path class="pulse-path" id="pulse-2" d="M 734,550 L 770,650 L 950,650" />
+                    <path class="pulse-path" id="pulse-3" d="M 620,770 L 580,900 L 300,900" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Chapter 2: Generation (White Neumorphic Scrollytelling) -->
+        <section id="generation" class="generation-neumo-scrolly">
+            <!-- Layered background similar to Chapter 1 (animated grid) -->
+            <div class="gen-grid-bg"></div>
+            <div class="gen-parallax-grid"></div>
+            <div class="gen-bg"></div>
+            <!-- High-performance reveal canvas (GPU-friendly compositing) -->
+            <canvas class="gen-reveal-canvas" data-gen-reveal-canvas aria-hidden="true"></canvas>
+
+            <!-- Fullscreen SVG for "Obsidian Reveal" expansion -->
+            <svg class="gen-obsidian-reveal" data-gen-obsidian-reveal aria-hidden="true">
+                <defs>
+                    <radialGradient id="gen-obsidian-grad" cx="30%" cy="25%" r="85%">
+                        <stop offset="0%" stop-color="rgba(80, 187, 195, 0.22)"></stop>
+                        <stop offset="60%" stop-color="rgba(10, 10, 16, 0.95)"></stop>
+                        <stop offset="100%" stop-color="#050507"></stop>
+                    </radialGradient>
+                    <clipPath id="gen-obsidian-clip">
+                        <circle cx="0" cy="0" r="0" data-gen-obsidian-circle></circle>
+                    </clipPath>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#gen-obsidian-grad)" clip-path="url(#gen-obsidian-clip)">
+                </rect>
+            </svg>
+
+            <div class="gen-pin-wrapper">
+                <div class="gen-layout">
+                    <!-- Left: Copy -->
+                    <div class="gen-copy">
+                        <div class="gen-book" data-gen-book>
+                            <div class="gen-page gen-page-front" data-gen-page-front>
+                                <h1 style="font-family: Audiowide, cursive;">IMAGE GENERATION</h1><br><br>
+                                <p>
+                                    A voxel point-cloud resolves from latent chaos into a cyberpunk cityscape. Witness
+                                    the
+                                    real-time assembly of depth, sharpness, and neon geometry as deep learning models
+                                    construct
+                                    a synthetic world from the ground up
+                                </p>
+                            </div>
+                            <div class="gen-page gen-page-back" data-gen-page-back>
+                                <div class="gen-models-title">MODEL STACK</div>
+                                <div class="gen-models">
+                                    <div class="gen-model">
+                                        <div class="name">SDXL</div>
+                                        <div class="desc">High fidelity base generation</div>
+                                    </div>
+                                    <div class="gen-model">
+                                        <div class="name">SD Turbo</div>
+                                        <div class="desc">Ultra-fast latent refinement</div>
+                                    </div>
+                                    <div class="gen-model">
+                                        <div class="name">SD 1.5</div>
+                                        <div class="desc">Style + detail stabilization</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center: Render Frame -->
+                    <div class="gen-frame">
+                        <div class="gen-frame-inner">
+                            <div class="latent-soup"></div>
+                            <img class="gen-preview" src="assets/gen_20260314_215536_030209.png"
+                                alt="Generated image preview">
+                        </div>
+                    </div>
+
+                    <!-- Right: Prompt Ingredients Tray -->
+                    <div class="token-tray">
+                        <div class="tray-title" data-tray-title>Prompt Ingredients</div>
+                        <div class="token-field">
+                            <!-- Phase 0: Typed prompt (scroll-tied) -->
+                            <div class="typed-prompt" data-typed-prompt aria-label="Prompt being typed">
+                                <span class="typed-label">Prompt</span>
+                                <span class="typed-text">
+                                    <span class="typed-content" data-typed-text></span><span class="typed-caret"
+                                        aria-hidden="true"></span>
+                                </span>
+                            </div>
+
+                            <div class="token-pill variant-dark">
+                                <span class="dot"></span><span>Cinematic Look</span>
+                            </div>
+                            <div class="token-pill variant-warm">
+                                <span class="dot"></span><span>Reflected Lights</span>
+                            </div>
+                            <div class="token-pill variant-cyan">
+                                <span class="dot"></span><span>Sharp Edges</span>
+                            </div>
+                            <div class="token-pill variant-warm">
+                                <span class="dot"></span><span>Non-Fluid</span>
+                            </div>
+                            <div class="token-pill variant-dark">
+                                <span class="dot"></span><span>Overhead</span>
+                            </div>
+
+                            <div class="mix-indicator">
+                                <div class="ring"></div>
+                                <div class="label">Mixing</div>
+                            </div>
+
+                            <!-- Phase 2+: Synthesized info + filter marquee -->
+                            <div class="synth-panel" data-synth-panel aria-label="Synthesized metadata">
+                                <div class="synth-meta">
+                                    <div class="synth-line">
+                                        <span class="k">Model</span>
+                                        <span class="v">SD 1.5</span>
+                                    </div>
+                                    <div class="synth-line" style="justify-content: center; align-items: center;">
+                                        <span class="v" style="font-family: 'Audiowide', cursive;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gen-text-dim);">Apply Various
+                                            Filter</span>
+                                    </div>
+                                </div>
+
+                                <div class="synth-marquee" data-synth-marquee aria-label="Filter marquee">
+                                    <div class="synth-row" data-synth-row="1">
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: blue;"></div>
+                                            <div>Cyberpunk</div>
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: green;"></div>
+                                            <div>Cartoon</div>
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: rgb(87, 2, 102);"></div>
+                                            <div>Anime</div>
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: red;"></div>
+                                            <div>Vintage</div>
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: orange;"></div>
+                                            <div>Painting</div>
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: purple;"></div>
+                                            <div>Sketch</div>
+                                        </div>
+                                    </div>
+                                    <div class="synth-row" data-synth-row="2">
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: purple;"></div>
+                                            Sketch
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: orange;"></div>
+                                            Painting
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: red;"></div>
+                                            Vintage
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: rgb(75, 9, 145);"></div>
+                                            Cartoon
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: green;"></div>
+                                            Cyberpunk
+                                        </div>
+                                        <div class="synth-pill">
+                                            <div class="dots" style="background-color: blue;"></div>
+                                            Anime
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gen-footer-cta">
+                    <a href="generation.html">
+                        <span>Try Generation</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 3: Synthesis -->
+        <section id="intelligence" class="synthesis-scrolly">
+            <div id="particles-jss"></div>
+            <div class="synth-blueprint-grid-bg" aria-hidden="true"></div>
+            <div class="synth-blueprint-parallax-grid" aria-hidden="true"></div>
+            <div class="synth-pin-wrapper" aria-label="Synthesis scrollytelling stage">
+                <div class="synth-stage">
+                    <!-- 1) Logic-Creative Split Core -->
+                    <div class="synth-logic-core" data-synth-logic-core>
+                        <div class="synth-hex-rotor" data-synth-hex-rotor>
+                            <div class="synth-hex-half synth-hex-half--left" data-synth-hex-left></div>
+                            <div class="synth-hex-half synth-hex-half--right" data-synth-hex-right></div>
+                            <div class="synth-hex-shield" data-synth-hex-shield aria-hidden="true"></div>
+                            <div class="synth-hex-outline" aria-hidden="true"></div>
+                        </div>
+                        <div class="synth-polygen-reveal" aria-hidden="true">POLYGEN</div>
+                        <div class="synth-message">Analysis validates. Synthesis creates. PolyGen secures.</div>
+                        <div class="synth-clasp-sfx" data-synth-clasp-sfx aria-hidden="true">
+                            <span class="synth-sfx-label">CLASP</span>
+                        </div>
+                    </div>
+
+                    <!-- 2) Neural Vault -->
+                    <div class="synth-vault-area" data-synth-vault-area>
+                        <div class="vault-stack-perspective">
+                            <div class="vault-stack" data-synth-vault>
+                                <div class="vault-card" data-vault-card style=" margin-bottom: 25px;">
+                                    <div class="vault-seed-thumb"
+                                        style="background-image: url(assets/detection_demo_image.png);"></div>
+                                    <div class="vault-badge" role="status" aria-label="Forensic seal accuracy">
+                                        <span class="vault-badge-title">FAKE CONFIDENCE</span>
+                                        <span class="vault-badge-accuracy" data-vault-accuracy>74.00%</span>
+                                    </div>
+                                    <div class="vault-hash">BADGE : PG-882-X</div>
+                                </div>
+
+                                <div class="vault-card" data-vault-card>
+                                    <div class="vault-seed-thumb"
+                                        style="background-image: url(assets/detection_portrait.png);"></div>
+                                    <div class="vault-badge" role="status" aria-label="Forensic seal accuracy">
+                                        <span class="vault-badge-title">REAL CONFIDENCE</span>
+                                        <span class="vault-badge-accuracy" data-vault-accuracy>64.96%</span>
+                                    </div>
+                                    <div class="vault-hash">BADGE : PG-103-Y</div>
+                                </div>
+
+                                <div class="vault-card" data-vault-card>
+                                    <div class="vault-seed-thumb" style="background-image: url(assets/fake.jpg);"></div>
+                                    <div class="vault-badge" role="status" aria-label="Forensic seal accuracy">
+                                        <span class="vault-badge-title">REAL CONFIDENCE</span>
+                                        <span class="vault-badge-accuracy" data-vault-accuracy>54.06%</span>
+                                    </div>
+                                    <div class="vault-hash">BADGE : PG-103-Z</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <footer class="synth-archive-panel">
+                    <div class="footer-grid">
+                        <div class="footer-stat">
+                            <span class="label">PROJECT STATUS</span>
+                            <span class="value">SYNTHESIS COMPLETE</span>
+                        </div>
+
+                        <div class="footer-manifesto">
+                            <h3 style="color: #000;">POLYGEN TERMINAL</h3>
+                            <p>
+                                The transition from detection to generation is now stabilized.
+                                PolyGen has successfully mapped 28,000 neural data points to reconcile
+                                forensic integrity with creative expansion. This interface marks the
+                                final boundary of the Synthesis Chapter.
+                            </p>
+                            <p class="copyright">POLYGEN CORE — ALL METRICS SECURED</p>
+                        </div>
+
+                        <div class="footer-specs" style="
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 10px 10px 20px var(--gen-shadow-dark), 
+               -10px -10px 20px var(--gen-shadow-dark);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+">
+                            <div class="spec-row"><span>CORE MODEL:</span> <span>ENSEMBLE-X9</span></div>
+                            <div class="spec-row"><span>FIDELITY:</span> <span>98.70%</span></div>
+                            <div class="spec-row"><span>ENCRYPTION:</span> <span>OBSIDIAN VAULT</span></div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <!-- Custom Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="js/landing.js"></script>
+    <script src="js/detection_scrolly.js"></script>
+    <script src="js/generation_scrolly.js"></script>
+    <script src="js/synthesis_scrolly.js"></script>
+</body>
+
+</html>
