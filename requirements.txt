@@ -12,7 +12,7 @@ matplotlib
 diffusers==0.31.0
 transformers==4.46.0
 accelerate==1.1.1
-huggingface-hub<1.0.0
+huggingface-hub<2.0.0
 timm
 Pillow
 requests
